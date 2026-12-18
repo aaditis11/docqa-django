@@ -8,4 +8,9 @@
 {% else %}
   <p>No text could be extracted. The PDF may be a scanned image.</p>
 {% endif %}
+<h3>Chunks ({{ document.chunks.count }})</h3>
+{% for c in document.chunks.all %}
+  <p><strong>Page {{ c.page_number }}, chunk {{ c.chunk_index }}</strong></p>
+  <pre>{{ c.text }}</pre>
+{% endfor %}
 {% endblock %}

@@ -11,3 +11,15 @@ class Document(models.Model):
 
     def __str__(self):
         return self.title
+
+class Chunk(models.Model):
+    document = models.ForeignKey(Document, on_delete=models.CASCADE, related_name="chunks")
+    page_number = models.PositiveIntegerField()
+    chunk_index = models.PositiveIntegerField()
+    text = models.TextField()
+
+    class Meta:
+        ordering = ["chunk_index"]
+
+    def __str__(self):
+        return f"{self.document.title} - page {self.page_number} - chunk {self.chunk_index}"

@@ -4,7 +4,8 @@ from django.shortcuts import render, redirect, get_object_or_404
 from pypdf import PdfReader
 
 from .forms import RegisterForm, DocumentForm
-from .models import Document
+from .models import Document, Chunk
+from .chunking import split_text
 
 
 def register(request):
@@ -34,14 +35,25 @@ def upload_document(request):
             doc.owner = request.user
             doc.save()
 
-            # Extract text from every page
             try:
                 reader = PdfReader(doc.file.path)
                 pages = [page.extract_text() or "" for page in reader.pages]
-                doc.extracted_text = "\n\n".join(pages)
             except Exception:
-                doc.extracted_text = ""
+                pages = []
+
+            doc.extracted_text = "\n\n".join(pages)
             doc.save()
+
+            index = 0
+            for page_number, page_text in enumerate(pages, start=1):
+                for piece in split_text(page_text):
+                    Chunk.objects.create(
+                        document=doc,
+                        page_number=page_number,
+                        chunk_index=index,
+                        text=piece,
+                    )
+                    index += 1
 
             return redirect("document_detail", pk=doc.pk)
     else:
