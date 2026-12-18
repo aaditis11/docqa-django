@@ -1,0 +1,13 @@
+{% extends "documents/base.html" %}
+{% block content %}
+<h2>My documents</h2>
+{% if documents %}
+  <ul>
+    {% for d in documents %}
+      <li><a href="{% url 'document_detail' d.pk %}">{{ d.title }}</a> - {{ d.uploaded_at|date:"d M Y, H:i" }}</li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p>No documents yet. <a href="{% url 'upload_document' %}">Upload your first PDF</a>.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>DocQA</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 800px; margin: 30px auto; padding: 0 16px; }
+    nav { display: flex; gap: 16px; align-items: center; margin-bottom: 24px; }
+    nav form { margin: 0; }
+    pre { white-space: pre-wrap; background: #f4f4f4; padding: 12px; border-radius: 6px; }
+    li { margin: 6px 0; }
+  </style>
+</head>
+<body>
+  <nav>
+    <strong>DocQA</strong>
+    {% if user.is_authenticated %}
+      <a href="{% url 'document_list' %}">My documents</a>
+      <a href="{% url 'upload_document' %}">Upload</a>
+      <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit">Logout ({{ user.username }})</button>
+      </form>
+    {% else %}
+      <a href="{% url 'login' %}">Login</a>
+      <a href="{% url 'register' %}">Register</a>
+    {% endif %}
+  </nav>
+  {% block content %}{% endblock %}
+</body>
+</html>

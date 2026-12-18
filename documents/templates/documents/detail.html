@@ -1,0 +1,11 @@
+{% extends "documents/base.html" %}
+{% block content %}
+<h2>{{ document.title }}</h2>
+<p>Uploaded {{ document.uploaded_at|date:"d M Y, H:i" }}</p>
+<h3>Extracted text</h3>
+{% if document.extracted_text %}
+  <pre>{{ document.extracted_text }}</pre>
+{% else %}
+  <p>No text could be extracted. The PDF may be a scanned image.</p>
+{% endif %}
+{% endblock %}
