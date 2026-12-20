@@ -1,0 +1,21 @@
+{% extends "documents/base.html" %}
+{% block content %}
+<h2>Search your documents</h2>
+<form method="get">
+  <input type="text" name="q" value="{{ question }}" placeholder="Ask a question..." style="width: 70%;">
+  <button type="submit">Search</button>
+</form>
+
+{% if question %}
+  <h3>Top matches</h3>
+  {% for chunk, score in results %}
+    <p>
+      <strong>{{ chunk.document.title }}</strong>, page {{ chunk.page_number }}
+      (score {{ score|floatformat:2 }})
+    </p>
+    <pre>{{ chunk.text }}</pre>
+  {% empty %}
+    <p>No results. Upload a PDF first.</p>
+  {% endfor %}
+{% endif %}
+{% endblock %}

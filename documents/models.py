@@ -17,6 +17,7 @@ class Chunk(models.Model):
     page_number = models.PositiveIntegerField()
     chunk_index = models.PositiveIntegerField()
     text = models.TextField()
+    embedding = models.JSONField(null=True, blank=True)
 
     class Meta:
         ordering = ["chunk_index"]
